@@ -1,0 +1,33 @@
+[package]
+name = "syncbench"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+description = "Apples-to-apples benchmark of Rust synchronization primitives under a write-heavy aggregation workload"
+license = "MIT"
+readme = "README.md"
+keywords = ["benchmark", "concurrency", "atomics", "mutex", "dashmap"]
+categories = ["development-tools::profiling", "concurrency"]
+
+[dependencies]
+crossbeam-channel = "0.5"
+dashmap = "6"
+parking_lot = "0.12"
+
+[dev-dependencies]
+# 0.8.x is the current line; default features pull `plotters`, which we do not
+# need for CLI-only reporting and which dominates build time on small machines.
+criterion = { version = "0.8.2", default-features = false }
+
+[[bench]]
+name = "compare"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+
+[profile.bench]
+inherits = "release"
