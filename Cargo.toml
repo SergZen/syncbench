@@ -15,8 +15,6 @@ dashmap = "6"
 parking_lot = "0.12"
 
 [dev-dependencies]
-# 0.8.x is the current line; default features pull `plotters`, which we do not
-# need for CLI-only reporting and which dominates build time on small machines.
 criterion = { version = "0.8.2", default-features = false }
 
 [[bench]]
